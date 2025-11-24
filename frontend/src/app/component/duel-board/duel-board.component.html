@@ -1,0 +1,128 @@
+<body class="duel">
+
+<div *ngIf="duel && !duel.gameFinished && isCurrentPlayer()" class="game-timer">
+  <p>Remaining Time: {{ Math.round(duel.remainingTime / 1000) }} Seconds</p>
+  <h1 *ngIf="duel.remainingTime < 10000">{{ Math.round(duel.remainingTime / 1000) }} Seconds to LOSE!!!</h1>
+</div>
+
+<div *ngIf="duel && !this.isSpectating()" class="switch-visibility">
+  <p>Spectating Visibility: {{ this.duel.visibility ? 'Visible' : 'Hidden' }}</p>
+  <button class="btn-switch-visibility" (click)="toggleVisibility()">Toggle Visibility</button>
+</div>
+
+<div class="duel-container" *ngIf="duel && !duel.gameFinished">
+
+  <div class="duel-info">
+    <p>Duel: {{ duel.id }}</p>
+    <p>Players: {{ duel.playerA.name }} vs {{ duel.playerB.name }}</p>
+    <p>Round: {{ duel.playerTurn }}</p>
+  </div>
+
+  <img class="sakura" src="assets/images/sakura.png" alt="Sakura">
+
+  <img class="sakura-leaf" src="assets/images/sakura-leaf.gif" alt="Sakura Leaf">
+
+  <!--  <div *ngIf="!duelService.sacrificing" class="opponent">-->
+  <div class="opponent">
+
+    <div class="opponent-info">
+      <h4>Opponent: {{ duel.playerA.name }}</h4>
+      <h4>HP: {{ duel.playerA.hp }}</h4>
+      <input class="checkbox" *ngIf="isAttacking()" type="checkbox"
+             [checked]="duelService.targetCard === undefined"
+             (change)="duelService.setTargetCard(undefined)">
+    </div>
+
+    <div>
+      <img class="avatar-border-op" src="assets/images/avatar-border-op.PNG" alt="Avatar Border Opponent">
+      <img class="opponent-avatar" [src]="getOpponentAvatar()"
+           alt="Avatar Opponent">
+    </div>
+
+    <div *ngIf="this.isSpectating()" class="opponent-hand-spectating-only">
+      <div *ngFor="let card of duel.playerA.hand">
+        <app-duel-card [card]=card></app-duel-card>
+      </div>
+    </div>
+
+    <div class="opponent-game-table">
+      <div class="opponent-table-cards">
+        <div *ngFor="let card of duel.playerA.table">
+          <app-duel-card [card]=card></app-duel-card>
+          <input *ngIf="isCurrentPlayer() && isAttacking()" type="checkbox"
+                 [checked]="duelService.targetCard?.id === card.id" (change)="duelService.setTargetCard(card)">
+        </div>
+      </div>
+    </div>
+
+    <div class="player-action">
+      <h2 class="select-alert" *ngIf="isAttacking()">Select your enemy!</h2>
+      <button class="card-attack-btn" *ngIf="isCurrentPlayer() && isAttacking()" (click)="attack()">Attack Now!!
+      </button>
+    </div>
+  </div>
+
+
+  <div *ngIf="!isAttacking()" class="player">
+    <div class="player-info">
+      <h4>Me: {{ duel.playerB.name }}</h4>
+      <h4>HP: {{ duel.playerB.hp }}</h4>
+    </div>
+    <div>
+      <img class="avatar-border-pl" ngSrc="assets/images/avatar-border-pl.PNG" alt="Avatar Border Player"
+           height="1018"
+           width="1023">
+      <img class="player-avatar" [src]="getPlayerAvatar()"
+           alt="Avatar Player">
+    </div>
+
+    <div class="player-game-table">
+      <div class="player-table-cards" *ngFor="let card of duel.playerB.table">
+        <app-duel-card [card]=card></app-duel-card>
+        <input class="checkbox" *ngIf="canSacrifice()" type="checkbox"
+               [checked]="duelService.sacrificingCardsId.includes(card.id)"
+               (change)="duelService.toggleSacrificeCard(card.id, $event)">
+        <button class="attack-btn" *ngIf="canAttack(card)" (click)="setAttacker(card)">Prepare For Attack</button>
+      </div>
+    </div>
+
+
+    <div class="player-hand">
+      <div *ngFor="let card of duel.playerB.hand">
+        <app-duel-card [card]=card></app-duel-card>
+        <button class="summon-btn" *ngIf="canSummon() && card.rarity === 'COMMON'" (click)="summonCard(card.id)">
+          Summon
+        </button>
+      </div>
+      <button class="sacrifice-btn" *ngIf="canToggleSacrifice()" (click)="toggleSacrifice()">Toggle Sacrifice</button>
+      <button class="confirm-sacrifice-btn" *ngIf="canSacrifice()" (click)="sacrificeCard()">Sacrifice!!</button>
+
+    </div>
+
+
+    <button class="start-game-btn" *ngIf="!this.isSpectating() && duel.playerTurn == 0 && isCurrentPlayer()"
+            (click)="endTurn()">Start Game
+    </button>
+    <button class="end-turn-btn"
+            *ngIf="!this.isSpectating() && duel.playerTurn != 0 && !duel.gameFinished && isCurrentPlayer()"
+            (click)="endTurn()">End Turn
+    </button>
+
+    <img class="tree" src="assets/images/frozen-pond-pond-trees.png" alt="Frozen Pond Trees">
+
+  </div>
+
+
+</div>
+
+
+<div class="game-finish-board" *ngIf="duel && duel.gameFinished">
+  <app-score [duel]=duel></app-score>
+  <button class="exit-game-btn" (click)="exitGame()">Exit Game</button>
+</div>
+
+<div *ngIf="!duel">
+  <p>No duel found</p>
+  <button (click)="goToHomepage()">Back to Homepage</button>
+</div>
+</body>

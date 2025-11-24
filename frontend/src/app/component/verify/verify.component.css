@@ -1,0 +1,31 @@
+/*verify.component.css*/
+.box::before{
+  height: 300px;
+}
+
+.box{
+  height: 300px;
+}
+
+.input-box p{
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-box .v-back-btn{
+  background: rgba(135, 134, 134, 0.76);
+}
+.btn-box .v-next-btn{
+  background: rgba(70, 105, 230, 0.87);
+  border: 1px solid rgba(17, 79, 241, 0.8);
+}
+.btn-box .v-next-btn:hover{
+  background: rgba(83, 116, 234, 0.87);
+}
+
+.btn-box .v-back-btn:hover{
+  background: rgba(151, 150, 150, 0.76);
+}
+
+.v-text{
+  font-family: "DIN Alternate", sans-serif;
+}
