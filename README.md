@@ -1,96 +1,258 @@
-# Gruppe Q
+# SEP-Duell
 
-Use
-git branch -D <branch>
-to force delete the old branches
+A comprehensive online card battle game platform built with Angular and Spring Boot, featuring real-time duels, card collection, social features, and tournament systems.
 
+## 🎮 Features
 
-## Getting started
+### Core Gameplay
+- **Card Collection System**: Collect, manage, and view your card collection
+- **Deck Building**: Create and customize your battle decks
+- **Real-time Duels**: Engage in live card battles with other players
+- **Duel History**: Track your past matches and performance
+- **Lootbox System**: Unlock new cards through lootboxes
+- **SEP TV**: Watch live duels and replays
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Social Features
+- **Friend System**: Add friends, manage friend lists, and view friend profiles
+- **Chat System**: 
+  - Private messaging with friends
+  - Group chat functionality
+  - Clan-based messaging
+- **Clan System**: Join or create clans, participate in clan activities
+- **Leaderboard**: Compete for top rankings
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### User Management
+- **Authentication**: Secure login and registration system
+- **Email Verification**: Account verification via email
+- **Password Reset**: Recover your account with password reset functionality
+- **User Profiles**: Customize and manage your profile
+- **Admin Panel**: Administrative tools for user and content management
 
-## Add your files
+### Tournament System
+- Tournament creation and participation
+- Tournament betting system
+- Tournament invitations
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 🛠️ Technology Stack
+
+### Frontend
+- **Framework**: Angular 17.3
+- **UI Libraries**: 
+  - PrimeNG 17.18.1
+  - PrimeFlex 3.3.0
+  - PrimeIcons 7.0.0
+- **Additional**: ngx-countdown for timer functionality
+
+### Backend
+- **Framework**: Spring Boot 3.2.4
+- **Language**: Java 17
+- **Database**: MySQL 8.0
+- **Security**: Spring Security with JWT authentication
+- **Real-time Communication**: WebSocket support
+- **Email Service**: Spring Mail integration
+- **Additional Libraries**:
+  - Lombok
+  - Apache Commons CSV
+  - OpenCSV
+
+### Infrastructure
+- **Containerization**: Docker & Docker Compose
+- **Web Server**: Nginx (for frontend)
+
+## 📋 Prerequisites
+
+Before running the application, ensure you have the following installed:
+
+- **Java 17** or higher
+- **Node.js** (v18 or higher recommended)
+- **npm** or **yarn**
+- **Docker** and **Docker Compose**
+- **Maven** 3.6+ (or use the included Maven wrapper)
+
+## 🚀 Getting Started
+
+### Using Docker Compose (Recommended)
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/smznwuuu/SEP-Duell
+   cd SEP-Duell
+   ```
+
+2. **Start all services**
+   ```bash
+   docker-compose up --build
+   ```
+
+   This will start:
+   - MySQL database on port `3307`
+   - Backend API on port `8080`
+   - Frontend application on port `4200`
+
+3. **Access the application**
+   - Frontend: http://localhost:4200
+   - Backend API: http://localhost:8080
+
+### Manual Setup
+
+#### Backend Setup
+
+1. **Navigate to the backend directory**
+   ```bash
+   cd beckend_gruppe_q
+   ```
+
+2. **Configure database** (if not using Docker)
+   - Update `src/main/resources/application.properties` with your MySQL credentials
+   - Ensure MySQL is running and create the database `sep_ss24`
+
+3. **Build and run**
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+   Or on Windows:
+   ```bash
+   mvnw.cmd spring-boot:run
+   ```
+
+#### Frontend Setup
+
+1. **Navigate to the frontend directory**
+   ```bash
+   cd frontend
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure backend URL**
+   - Update the backend URL in `src/app/global.ts` if needed
+
+4. **Start development server**
+   ```bash
+   npm start
+   ```
+   The application will be available at http://localhost:4200
+
+## 📁 Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://git.uni-due.de/sep/sommersemester_2024/gruppe-q-t/gruppe-q.git
-git branch -M main
-git push -uf origin main
+SEP-Duell/
+├── Backend/                    # Initial backend project (legacy)
+├── beckend_gruppe_q/          # Main backend application
+│   ├── src/main/java/         # Java source code
+│   ├── src/main/resources/    # Configuration files
+│   └── pom.xml                # Maven dependencies
+├── frontend/                  # Angular frontend application
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── component/     # Angular components
+│   │   │   ├── service/       # Angular services
+│   │   │   ├── model/         # TypeScript models
+│   │   │   └── auth-guard/    # Route guards
+│   │   └── assets/            # Static assets
+│   └── package.json           # Node dependencies
+└── docker-compose.yml         # Docker orchestration
 ```
 
-## Integrate with your tools
+## 🔧 Configuration
 
-- [ ] [Set up project integrations](https://git.uni-due.de/sep/sommersemester_2024/gruppe-q-t/gruppe-q/-/settings/integrations)
+### Backend Configuration
 
-## Collaborate with your team
+Edit `beckend_gruppe_q/src/main/resources/application.properties`:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/sep_ss24
+spring.datasource.username=sep_ss24
+spring.datasource.password=SepSS24*
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+# ... other configurations
+```
 
-## Test and Deploy
+### Frontend Configuration
 
-Use the built-in continuous integration in GitLab.
+Update `frontend/src/app/global.ts` to configure API endpoints:
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```typescript
+static backendUrl: string = "http://localhost:8080";
+```
 
-***
+## 🧪 Testing
 
-# Editing this README
+### Backend Tests
+```bash
+cd beckend_gruppe_q
+./mvnw test
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Frontend Tests
+```bash
+cd frontend
+npm test
+```
 
-## Suggestions for a good README
+## 📝 API Documentation
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+The backend provides RESTful APIs for:
+- User authentication and management
+- Card operations (CRUD)
+- Deck management
+- Duel system
+- Friend and clan management
+- Chat functionality
+- Tournament operations
 
-## Name
-Choose a self-explaining name for your project.
+API endpoints follow REST conventions and use JWT for authentication.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 🔐 Security
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- JWT-based authentication
+- Spring Security for authorization
+- Role-based access control (User/Admin)
+- Password encryption
+- Email verification for account activation
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 🌐 Environment Variables
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+When using Docker Compose, environment variables are configured in `docker-compose.yml`. For local development, update the `application.properties` file accordingly.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 📦 Building for Production
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Backend
+```bash
+cd beckend_gruppe_q
+./mvnw clean package
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Frontend
+```bash
+cd frontend
+npm run build
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+The production build will be in `frontend/dist/`.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 🤝 Contributing
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## 📄 License
 
-## License
-For open source projects, say how it is licensed.
+This project is part of a university course (SEP SS24) at the University of Duisburg-Essen.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 👥 Authors
+
+Group Q - SEP SS24 Project
+
+## 🙏 Acknowledgments
+
+- University of Duisburg-Essen
+- Spring Boot and Angular communities
+
